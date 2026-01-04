@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Ваші курси</h2>
+
+{% if courses %}
+<ul class="list-group">
+    {% for c in courses %}
+        <li class="list-group-item">
+            {{ c.course.name }} — пріоритет {{ c.priority }}
+        </li>
+    {% endfor %}
+</ul>
+
+{% else %}
+<p>Курси ще не обрані.</p>
+<a href="{% url 'courses-select' %}" class="btn btn-primary">Обрати курси</a>
+{% endif %}
+
+{% endblock %}

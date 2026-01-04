@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Вибір курсів</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ formset.management_form }}
+
+    {% for form in formset %}
+        <div class="card p-3 mb-3">
+            {{ form.as_p }}
+        </div>
+    {% endfor %}
+
+    <button class="btn btn-primary">Зберегти вибір</button>
+</form>
+
+{% endblock %}

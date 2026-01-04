@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Профіль</h2>
+
+<ul class="list-group">
+    <li class="list-group-item">Ім'я: {{ student.user.first_name }}</li>
+    <li class="list-group-item">Прізвище: {{ student.user.last_name }}</li>
+    <li class="list-group-item">Email: {{ student.user.email }}</li>
+    <li class="list-group-item">Вік: {{ student.age }}</li>
+    <li class="list-group-item">Телефон: {{ student.phone }}</li>
+</ul>
+
+{% endblock %}
